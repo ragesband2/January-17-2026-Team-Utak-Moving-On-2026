@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="tl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Team Utak: Moving On 2026</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Arial', sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #1a1a2e, #16213e);
+            color: #fff;
+            padding: 20px;
+            line-height: 1.6;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+        }
+        
+        h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            color: #ff4757;
+            text-shadow: 0 0 10px rgba(255, 71, 87, 0.7);
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .content-section {
+            margin-bottom: 30px;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+        }
+        
+        .speakable {
+            color: #ffdd59;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            padding: 2px 5px;
+            border-radius: 5px;
+        }
+        
+        .speakable:hover {
+            background: rgba(255, 221, 89, 0.2);
+            transform: scale(1.05);
+        }
+        
+        .table-container {
+            overflow-x: auto;
+            margin: 30px 0;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        
+        th, td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        th {
+            background: rgba(255, 71, 87, 0.3);
+            font-weight: bold;
+        }
+        
+        tr:hover {
+            background: rgba(255, 255, 255, 0.05);
+        }
+        
+        .rating {
+            color: #ffdd59;
+            font-size: 1.2em;
+        }
+        
+        .image-gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+            margin: 30px 0;
+        }
+        
+        .image-card {
+            position: relative;
+            height: 250px;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            transition: all 0.3s ease;
+        }
+        
+        .image-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: all 2s ease;
+        }
+        
+        .image-card:hover img {
+            filter: hue-rotate(90deg) saturate(1.5);
+            transform: scale(1.05);
+        }
+        
+        .image-card::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle, transparent, rgba(255, 71, 87, 0.3));
+            opacity: 0;
+            transition: all 2s ease;
+        }
+        
+        .image-card:hover::after {
+            opacity: 1;
+            box-shadow: 0 0 20px 5px rgba(255, 71, 87, 0.7);
+        }
+        
+        .image-title {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            padding: 10px;
+            background: rgba(0, 0, 0, 0.7);
+            color: #fff;
+            font-weight: bold;
+            transform: translateY(100%);
+            transition: transform 0.3s ease;
+        }
+        
+        .image-card:hover .image-title {
+            transform: translateY(0);
+        }
+        
+        .voice-controls {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin: 20px 0;
+        }
+        
+        .voice-btn {
+            padding: 10px 20px;
+            background: rgba(255, 71, 87, 0.7);
+            border: none;
+            border-radius: 30px;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .voice-btn:hover {
+            background: rgba(255, 71, 87, 1);
+            transform: scale(1.05);
+        }
+        
+        .active-voice {
+            background: rgba(255, 221, 89, 0.7);
+            color: #1a1a2e;
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 50px;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+        }
+        
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2em;
+            }
+            
+            .image-gallery {
+                grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Team Utak: Moving On 2026</h1>
+            <p><span class="speakable">Huy mga kaibigan, bago ako kumanta dito sa livestream, gusto ko sanang malaman ninyo na ginagawa ko ito para makamove on ng mabilis kay [ex name].</span></p>
+        </header>
+        
+        <div class="voice-controls">
+            <button id="maleVoice" class="voice-btn">Lalaking Boses</button>
+            <button id="femaleVoice" class="voice-btn active-voice">Babae na Boses</button>
+        </div>
+        
+        <div class="content-section">
+            <p><span class="speakable">Gusto ko sanang malaman ninyo na kahit mahirap mahalin ang close relationship, wala akong magagawa kung ang tadhana ng Maykapal ay matuto mangalahati at mangalunya.</span></p>
+            <p><span class="speakable">Dahil sa unang lugar, hindi naman naging kami. Kaya okay lang sakin mambabae habambuhay kasi sa mga Muslim, ang kaya lang pakasalin ay hanggang apat na mga asawa na walang kahati sa iba.</span></p>
+            <p><span class="speakable">Ngayon, kung may sabit yung kabila, dalawang choice lang: ako pa rin ba o sila?</span></p>
+        </div>
+        
+        <div class="table-container">
+            <h2>5 Star Rating System 2026</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Edad</th>
+                        <th>Target na Jowa</th>
+                        <th>Rating</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>26 (Nobyembre)</td>
+                        <td>Limang taong countdown</td>
+                        <td class="rating">★★★★☆</td>
+                        <td>Preparing</td>
+                    </tr>
+                    <tr>
+                        <td>30</td>
+                        <td>100 jowa</td>
+                        <td class="rating">★★★★★</td>
+                        <td>Target Achieved</td>
+                    </tr>
+                    <tr>
+                        <td>40</td>
+                        <td>1K jowa</td>
+                        <td class="rating">★★★★★</td>
+                        <td>Future Goal</td>
+                    </tr>
+                    <tr>
+                        <td>50</td>
+                        <td>1 milyong jowa</td>
+                        <td class="rating">★★★★★</td>
+                        <td>Future Goal</td>
+                    </tr>
+                    <tr>
+                        <td>60</td>
+                        <td>1 bilyon jowa</td>
+                        <td class="rating">★★★★★</td>
+                        <td>Future Goal</td>
+                    </tr>
+                    <tr>
+                        <td>70-100</td>
+                        <td>1 trilyon jowa, infinity</td>
+                        <td class="rating">★★★★★</td>
+                        <td>Ultimate Goal</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        
+        <div class="content-section">
+            <p><span class="speakable">Kasi sa una, hindi naman mangangalahati ang babae kung sa tingin niya kaya niyang mag-commit sa isa lang. Pero ang tanong: sila lang ang pwedeng mag-desisyon.</span></p>
+            <p><span class="speakable">Sa huli, ang aking partido ay akin. Ngayon kung napatunayan kong sirang plaka na paulit-ulit nalang ikot ko sa isa-isahin, tanga ako?</span></p>
+            <p><span class="speakable">Kaya pala nakakamove on mabilis ang isang tao kasi utak ang timpla, kaya mabilis nila tayong kinalimutan.</span></p>
+        </div>
+        
+        <div class="image-gallery">
+            <div class="image-card">
+                <img src="https://picsum.photos/seed/heartbreak1/300/250.jpg" alt="Heartbreak Image">
+                <div class="image-title">Wasang Puso</div>
+            </div>
+            <div class="image-card">
+                <img src="https://picsum.photos/seed/movingon2/300/250.jpg" alt="Moving On Image">
+                <div class="image-title">Moving On</div>
+            </div>
+            <div class="image-card">
+                <img src="https://picsum.photos/seed/teamutak3/300/250.jpg" alt="Team Utak Image">
+                <div class="image-title">Team Utak</div>
+            </div>
+            <div class="image-card">
+                <img src="https://picsum.photos/seed/newlove4/300/250.jpg" alt="New Love Image">
+                <div class="image-title">Bagong Pag-ibig</div>
+            </div>
+        </div>
+        
+        <div class="content-section">
+            <p><span class="speakable">Kaya sa mga letra ng A-Z, pagsabayan nyo na yung mga partido nyan.</span></p>
+            <p><span class="speakable">Kasi kapag nangabit sila sa isla ng adultery, kawawa ka, kay [ex name]. Third party, 50/50 wasak puso mo dun.</span></p>
+            <p><span class="speakable">Kapag ang mga ex ko kinasal kay [third party], mangangabit nalang ako habambuhay. Kaya sino tanga sila?!</span></p>
+            <p><span class="speakable">Kaya team utak tayo para mabilis kalimutan sina ex! Yan kasalanan nila yun! Isa-isahin kasi kasalanan mo yun.</span></p>
+        </div>
+        
+        <div class="content-section">
+            <h2>Tatlong Buwang Rule</h2>
+            <ul>
+                <li><span class="speakable">Una, nagsawa</span></li>
+                <li><span class="speakable">Pangalawa, desisyon</span></li>
+                <li><span class="speakable">Pangatlo, iwan si ex, focus sa bago</span></li>
+            </ul>
+            <p><span class="speakable">Kasi yun naman talaga ang tama. Ang pinagtagpo pero hindi tinadhana.</span></p>
+        </div>
+        
+        <div class="content-section">
+            <p><span class="speakable">At yung mga bagong darating, sila na yun, hindi sina ex kasi kapag yung timpla ng puso nila wasak, pati utak din burado na.</span></p>
+            <p><span class="speakable">Kaya simula ngayon, malaya ka na mambabae sa love triangle, tatlo, apat, at iba pa. Basta lahat single, safe lahat ang mga crushes sa party.</span></p>
+            <p><span class="speakable">Pero kapag taken sila, hanap ka nalang iba. Wag ka papayag na manakawan ka ng iba, wasak ka dyan.</span></p>
+            <p><span class="speakable">Pero kung gusto mo magkasyota habambuhay, hayaan mong sila ang magkagusto sayo at sagutin mo na sila ng oo para wala kang pagsisisi na kapag dumating ang tamang tao talaga.</span></p>
+            <p><span class="speakable">Hindi ka nila sasaktan, tadhana sila sayo. Sila lang, wala ng iba. Sila ang gayuma, wasak si ex. At sila, naglive happily ever after!</span></p>
+        </div>
+        
+        <footer>
+            <p>© 2026 Team Utak. All rights reserved.</p>
+            <p><span class="speakable">Kapag sinabi nina ex na nakawin ako ng 100 milyon ng mga exes ko, magmove on na kayo kasi team utak: concubinage kami vs adultery ex. Wasak siya, hindi ko na siya mahal, kaya mahal ko sila.</span></p>
+        </footer>
+    </div>
+    
+    <script>
+        // Text-to-speech functionality
+        let selectedVoice = null;
+        let voices = [];
+        
+        function loadVoices() {
+            voices = speechSynthesis.getVoices();
+            
+            // Set default to female voice if available
+            const femaleVoice = voices.find(voice => voice.name.includes('female') || voice.name.includes('Female'));
+            if (femaleVoice) {
+                selectedVoice = femaleVoice;
+            }
+        }
+        
+        // Load voices when they're ready
+        speechSynthesis.onvoiceschanged = loadVoices;
+        loadVoices();
+        
+        // Add click event to all speakable elements
+        document.querySelectorAll('.speakable').forEach(element => {
+            element.addEventListener('click', function() {
+                const text = this.textContent;
+                speak(text);
+            });
+        });
+        
+        function speak(text) {
+            if ('speechSynthesis' in window) {
+                // Cancel any ongoing speech
+                window.speechSynthesis.cancel();
+                
+                const utterance = new SpeechSynthesisUtterance(text);
+                utterance.lang = 'tl-PH'; // Tagalog language
+                utterance.rate = 0.9;
+                utterance.pitch = 1;
+                utterance.volume = 1;
+                
+                if (selectedVoice) {
+                    utterance.voice = selectedVoice;
+                }
+                
+                window.speechSynthesis.speak(utterance);
+            } else {
+                alert('Ang iyong browser ay hindi suportado ang text-to-speech feature.');
+            }
+        }
+        
+        // Voice selection buttons
+        document.getElementById('maleVoice').addEventListener('click', function() {
+            const maleVoice = voices.find(voice => voice.name.includes('male') || voice.name.includes('Male'));
+            if (maleVoice) {
+                selectedVoice = maleVoice;
+                this.classList.add('active-voice');
+                document.getElementById('femaleVoice').classList.remove('active-voice');
+            } else {
+                alert('Walang available na lalaking boses sa iyong browser.');
+            }
+        });
+        
+        document.getElementById('femaleVoice').addEventListener('click', function() {
+            const femaleVoice = voices.find(voice => voice.name.includes('female') || voice.name.includes('Female'));
+            if (femaleVoice) {
+                selectedVoice = femaleVoice;
+                this.classList.add('active-voice');
+                document.getElementById('maleVoice').classList.remove('active-voice');
+            } else {
+                alert('Walang available na babaeng boses sa iyong browser.');
+            }
+        });
+    </script>
+</body>
+</html>
